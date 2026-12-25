@@ -24,6 +24,9 @@ def ledger():
 @pytest.fixture(scope="session")
 def db():
     from analytics import data
+    from pipelines.common import PROCESSED
+    if not (PROCESSED / "retail.duckdb").exists():
+        pytest.skip("data/processed/retail.duckdb is gitignored; build it with the pipeline to run this test")
     c = data.con()
     yield c
     c.close()

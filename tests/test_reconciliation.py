@@ -8,6 +8,8 @@ pytestmark = pytest.mark.slow
 
 
 def raw_con():
+    if not (INTERIM / "raw_lines.parquet").exists():
+        pytest.skip("data/interim/raw_lines.parquet is gitignored; build it with the pipeline to run this test")
     c = duckdb.connect()
     c.execute(f"create view r as select * from read_parquet('{INTERIM}/raw_lines.parquet')")
     return c
